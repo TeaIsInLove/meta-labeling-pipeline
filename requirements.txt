@@ -6,3 +6,4 @@ yfinance
 jupyter
 ccxt
 pyarrow
+pytest
