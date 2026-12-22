@@ -1,0 +1,11 @@
+hypothesis: >-
+  BTC keeps moving in the same direction for a day or two because of some major news, people's panic selling,..So going long when the
+  20h mean is above the 50h, and short when below, should make money after costs.
+  I'm wrong if the average return after costs is zero or less over Feb-Jul 2026.
+signal: ma_crossover
+params:
+  fast: 20
+  slow: 50
+bar_freq: 1h
+cost_bps: 1.0
+cv: none

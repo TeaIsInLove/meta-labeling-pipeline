@@ -1,8 +1,14 @@
+"""Check that the frozen BTC/USDT file is safe to use.
+
+Compares minutes in my file against every minutes from Feb 1 to Aug 1.
+Passes when nothing is missing or duplicated.
+Does not stop if the data is bad so I have to read the numbers myself.
+"""
 import pandas as pd
 from src.data import cached_ohlcv, SINCE, UNTIL
 
 df = cached_ohlcv()
-expected = pd.date_range(df.index.min(), df.index.max(), freq="1min")
+expected = pd.date_range(SINCE, UNTIL, freq="1min", inclusive="left")
 missing = expected.difference(df.index)
 
 print("window          :", SINCE, "→", UNTIL)
